@@ -15,6 +15,16 @@
         Menu
     </a>
 
+    <a href="{{ route('orders.create') }}"
+       class="{{ request()->routeIs('orders.create') ? 'active' : '' }}">
+        Place Order
+    </a>
+
+    <a href="{{ route('orders.status') }}"
+       class="{{ request()->routeIs('orders.status') ? 'active' : '' }}">
+        Track Order
+    </a>
+
     <a href="{{ route('contact') }}"
        class="{{ request()->routeIs('contact') ? 'active' : '' }}">
         Contact Us

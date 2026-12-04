@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\OrderController;
 
 Route::get('/', [PageController::class, 'home'])
     ->name('home');
@@ -19,3 +20,14 @@ Route::get('/contact', [ContactController::class, 'index'])
 
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
+
+// M4 - Customer Orders
+
+Route::get('/orders/create', [OrderController::class, 'create'])
+    ->name('orders.create');
+
+Route::post('/orders', [OrderController::class, 'store'])
+    ->name('orders.store');
+
+Route::get('/orders/status', [OrderController::class, 'status'])
+    ->name('orders.status');
