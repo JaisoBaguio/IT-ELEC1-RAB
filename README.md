@@ -55,10 +55,10 @@ Neighborhood Carinderia
 
 ## Project Milestones
 
-- [ ] M1 - Project Proposal
-- [ ] M2 - Database Design and Project Setup
-- [ ] M3 - Blade Layout and Public Pages
-- [ ] M4 - Orders with a Database Transaction
+- [x] M1 - Project Proposal
+- [x] M2 - Database Design and Project Setup
+- [x] M3 - Blade Layout and Public Pages
+- [x] M4 - Orders with a Database Transaction
 - [ ] M5 - Management Pages and Web Service
 - [ ] M6 - Final System and Documentation
 - [ ] M7 - Individual Written Defense
