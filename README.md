@@ -119,7 +119,7 @@ Same-day pickup only; payment upon pickup; manually maintained inventory; no del
 - [x] [M3 - Public Pages](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m3)
 - [x] [M4 - Orders and Transactions](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m4)
 - [x] [M5 - Management Pages and API](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m5)
-- [ ] M6 - Final System and Documentation
+- [x] [M6 - Final System and Documentation](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/final).
 - [ ] M7 - Individual Written Defense
 
 Repository: https://github.com/JaisoBaguio/IT-ELEC1-RAB
