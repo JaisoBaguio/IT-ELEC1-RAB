@@ -1,182 +1,127 @@
-
 # Cusina Libre Ordering and Management System
 
-## IT-ELEC 1 (PHP) Final Project
+IT-ELEC 1 (PHP) final project | Group RAB | Neighborhood Carinderia
 
-### Group RAB
+Cusina Libre is a Laravel application for browsing affordable Filipino meals, placing same-day pickup orders, tracking orders, and managing the food catalog and inventory.
 
-## Group Members
+## Group members
 
-| Name | Role |
+| Member | Role |
 |---|---|
-| Jaiso Baguio | Project Lead and Integrator / QA and Documentation |
-| Christopher Ravina | Database and Backend Developer |
-| Louie Abanid | Frontend and Blade Developer |
+| Jaiso Baguio | Project lead, integrator, QA and documentation |
+| Christopher Ravina | Database and backend developer |
+| Louie Abanid | Frontend and Blade developer |
 
-## Project Overview
+The group reports that members collaborated on one laptop using the JaisoBaguio GitHub account. Repository commits record collective work rather than individual authorship.
 
-Cusina Libre is a web-based ordering and management system
-designed for a neighborhood carinderia. The system allows
-customers to browse the daily menu, check remaining servings,
-place pickup orders, and track their order status.
+## Requirements
 
-The system also allows carinderia staff to manage menu items,
-monitor available servings, and update customer orders.
+- PHP 8.2 or compatible version, with the extensions required by Composer
+- Composer and Git
+- XAMPP with MySQL/MariaDB (Apache for phpMyAdmin)
+- Web browser
 
-## Assigned Scenario
+## Installation (new local installation)
 
-Neighborhood Carinderia
+Start MySQL and Apache in XAMPP. In phpMyAdmin at http://localhost/phpmyadmin/, create an empty database named `cusina_libre`.
 
-## Technology Stack
+```powershell
+cd C:\xampp\htdocs
+git clone https://github.com/JaisoBaguio/IT-ELEC1-RAB.git
+cd IT-ELEC1-RAB
+# After the final tag is published:
+git checkout final
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-- PHP
-- Laravel
-- MySQL
-- Blade Templates
-- Bootstrap
-- XAMPP
-- Composer
-- Git and GitHub
+Edit your local `.env` file. Use your own database username and password; on a default local XAMPP installation the username is often `root` with an empty password.
 
-## Planned Features
+```dotenv
+APP_NAME="Cusina Libre"
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cusina_libre
+DB_USERNAME=YOUR_LOCAL_USERNAME
+DB_PASSWORD=YOUR_LOCAL_PASSWORD
+```
 
-- Responsive customer website
-- Database-driven daily menu
-- Menu search and category filtering
-- Food availability and remaining servings
-- Pickup ordering system
-- Automatic deduction of available servings
-- Order status tracking
-- Contact Us form
-- Admin menu management
-- Admin order management
-- JSON catalog API
-- Form validation and session management
+```powershell
+php artisan optimize:clear
+php artisan migrate --seed
+```
 
-  Milestone Checklist
+Do not overwrite an existing `.env` or run `migrate:fresh` on an existing database. Use the seed command on a new installation; it may insert duplicate sample records if repeated.
 
-- [x] M1 - Project Proposal
-- [x] M2 - Database Design and Project Setup
-- [x] M3 - Blade Layout and Public Pages
-- [x] M4 - Orders with a Database Transaction
-- [x] M5 - Management Pages and Web Service
+### Create an administrator
+
+Run `php artisan tinker` and enter the following commands individually. Replace the password placeholder with a strong local password. Create this account only if it does not already exist.
+
+```php
+$admin = new \App\Models\User;
+$admin->name = 'Cusina Libre Administrator';
+$admin->email = 'admin@cusinalibre.test';
+$admin->password = \Illuminate\Support\Facades\Hash::make('REPLACE_WITH_YOUR_PASSWORD');
+$admin->is_admin = true;
+$admin->save();
+exit
+```
+
+Do not commit or share the actual password or `.env` file.
+
+### Run the application
+
+```powershell
+php artisan migrate:status
+php artisan route:list
+php artisan serve
+```
+
+Open http://127.0.0.1:8000.
+
+## Pages and features
+
+| Route | Purpose |
+|---|---|
+| `/` | Home and featured meals |
+| `/about` | Organization, mission and vision |
+| `/menu` | Database-driven menu, search and category filter |
+| `/contact` | Validated contact form |
+| `/orders/create` | Same-day pickup ordering |
+| `/orders/status` | Order tracking by reference number |
+| `/admin/login` | Administrator authentication |
+| `/admin` | Dashboard |
+| `/admin/menu` | Catalog CRUD |
+| `/admin/menu/create` | Add menu item |
+| `/admin/menu/{menu}/edit` | Edit menu item |
+| `/admin/orders` | Order status management |
+| `/api/catalog` | Public read-only JSON catalog endpoint |
+
+## Database and safety
+
+Domain tables: `categories`, `menu_items`, `orders`, `order_items`, `contact_messages`. Laravel's `users` table includes the administrator flag. Eloquent relationships connect categories to menu items and orders to order items. Order creation uses a transaction with stock row locking and rollback on failure. Menu items referenced by orders cannot be deleted. Forms use server-side validation, CSRF protection and Blade escaping. The application remembers the latest order reference in the session and uses flash messages.
+
+## Testing
+
+The group reported 18 passing manual functional tests covering public pages, validation, ordering, stock deductions, rollback, tracking, administration, CRUD, status updates, JSON output, responsive layout and access control. The M6 documentation records the cases and screenshots. These are group-reported results, not a claim of independent automated verification.
+
+## Known limitations
+
+Same-day pickup only; payment upon pickup; manually maintained inventory; no delivery, online payments or automated order notifications. Additional deployment and security testing are needed before public production use.
+
+## Project status and milestone releases
+
+- [x] [M1 - Project Proposal](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m1)
+- [x] [M2 - Database Design and Setup](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m2)
+- [x] [M3 - Public Pages](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m3)
+- [x] [M4 - Orders and Transactions](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m4)
+- [x] [M5 - Management Pages and API](https://github.com/JaisoBaguio/IT-ELEC1-RAB/releases/tag/m5)
 - [ ] M6 - Final System and Documentation
 - [ ] M7 - Individual Written Defense
 
-## Project Status
+Repository: https://github.com/JaisoBaguio/IT-ELEC1-RAB
 
-Milestone 1 - Project planning and repository setup.
-
-Milestone 2 - Database Design and Project Setup
-
-### Implemented Features
-
-- Laravel project installation and configuration
-- MySQL database integration using XAMPP
-- Database migrations and foreign key constraints
-- Eloquent models and relationships
-- Database seeders with 7 categories and 12 menu items
-- Entity Relationship Diagram (ERD)
-- Environment configuration and installation instructions
-
-### Database Tables
-
-- categories
-- menu_items
-- orders
-- order_items
-- contact_messages
-
-Milestone 3 - Blade Layout and Public Pages
-
-### Implemented Features
-
-- Laravel project installation and configuration
-- MySQL database integration using XAMPP
-- Database migrations and foreign key constraints
-- Eloquent models and relationships
-- Database seeders with 7 categories and 12 menu items
-- Entity Relationship Diagram (ERD)
-- Environment configuration and installation instructions
-
-### Database Tables
-
-- categories
-- menu_items
-- orders
-- order_items
-- contact_messages
-
-### Milestone Tag
-
-https://github.com/JaisoBaguio/IT-ELEC1-RAB/tree/m2
-
-Milestone 4 - Orders With a Database Transaction
-### Implemented Features
-
-- Customer pickup ordering form
-- Customer information and quantity validation
-- Multiple food items in a single order
-- Automatic order total calculation
-- Unique order reference number generation
-- Database transactions using DB::transaction()
-- Automatic deduction of available food servings
-- Row locking using lockForUpdate()
-- Insufficient inventory validation
-- Transaction rollback on failure
-- Successful order flash messages
-- Session-based remembered order reference
-- Customer order tracking page
-
-### Database Transaction
-
-The ordering process updates three database tables:
-
-- orders - Stores customer order information.
-- order_items - Stores ordered food items and quantities.
-- menu_items - Updates remaining available servings.
-
-All database operations are performed within a single
-transaction to maintain data consistency and prevent
-incomplete orders.
-
-### Order Statuses
-
-- Pending
-- Preparing
-- Ready for Pickup
-- Completed
-
-### Ordering Pages
-
-- /orders/create - Place Order
-- /orders/status - Track Order
-
-Milestone 5 - Administrator Management
-
-The administrator can perform the following operations:
-
-- Secure administrator login and logout
-- View administrator dashboard
-- Create, read, update and delete menu items
-- Manage food prices and available servings
-- Update customer order statuses
-- Validate submitted information
-
-### Administrator Pages
-
-- /admin/login
-- /admin
-- /admin/menu
-- /admin/orders
-
-## JSON Web Service
-
-Endpoint: /api/catalog
-
-HTTP Method: GET
-
-Response Format: JSON
-
-The endpoint returns menu items, categories, descriptions,
-prices, available servings and availability from the database.
+Final version (available once published): https://github.com/JaisoBaguio/IT-ELEC1-RAB/tree/final
